@@ -41,7 +41,7 @@ Project Armin is a Next.js web application structured as a Turborepo + pnpm mono
 
 - [React 19](https://react.dev/) - Frontend library
 - [Next.js 16](https://nextjs.org/) - React framework
-- [TypeScript 5](https://www.typescriptlang.org/) - Type safety
+- [TypeScript 7](https://www.typescriptlang.org/) - Type safety
 - [Tailwind CSS 4](https://tailwindcss.com/) - Styling
 - [Turborepo](https://turbo.build/repo) - Monorepo build system
 - [pnpm](https://pnpm.io/) - Package manager
@@ -55,7 +55,7 @@ To set up the project locally, follow the steps below.
 
 ### Prerequisites
 
-- [Node.js](https://nodejs.org/en/download/) (version 18 or higher)
+- [Node.js](https://nodejs.org/en/download/) (version 20.19 or higher)
 - [pnpm](https://pnpm.io/installation) (version 10.25.0)
 
 ```sh
@@ -122,3 +122,22 @@ pnpm format
 # Check formatting without writing
 pnpm format:check
 ```
+
+### TypeScript 7 compatibility
+
+The root `tsc` executable is TypeScript 7 (`@typescript/native`). The package name
+`typescript` is intentionally aliased to the TypeScript 6 compatibility API for
+tools such as `typescript-eslint` and Next.js build-time type checking that resolve
+TypeScript through its package API. Neither aliased package provides the
+`tsserver.js` entry point expected by VS Code, so the workspace does not pin a
+TypeScript SDK and VS Code uses its bundled language service. As a result, editor
+diagnostics may use a different TypeScript version than `pnpm check-types`.
+pnpm currently reports an unmet optional `@typescript/native` peer from
+`typescript-eslint`; its required `typescript` peer resolves to 6.0.2, and lint
+passes with that API. The optional alias warning is left visible rather than
+suppressed and should be rechecked when TypeScript-ESLint or pnpm updates.
+
+ESLint 10 is used with `eslint-plugin-react-x` because `eslint-plugin-react`
+does not declare ESLint 10 support. Its recommended React rules are a maintained
+alternative, not a rule-for-rule drop-in; the shared config keeps
+`eslint-plugin-react-hooks` for Hooks-specific rules.
