@@ -1,5 +1,10 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, Noto_Serif_Devanagari } from "next/font/google";
+import {
+  Plus_Jakarta_Sans,
+  Noto_Serif_Devanagari,
+  Athiti,
+  Bakbak_One,
+} from "next/font/google";
 import "./globals.css";
 
 const plusJakarta = Plus_Jakarta_Sans({
@@ -16,6 +21,20 @@ const notoSerifDevanagari = Noto_Serif_Devanagari({
   display: "swap",
 });
 
+const athiti = Athiti({
+  subsets: ["latin"],
+  weight: ["600"],
+  variable: "--font-athiti",
+  display: "swap",
+});
+
+const bakbakOne = Bakbak_One({
+  subsets: ["devanagari", "latin"],
+  weight: ["400"],
+  variable: "--font-bakbak",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   title: "NITRUTSAV 2026 | About Us",
   description:
@@ -28,7 +47,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${plusJakarta.variable} ${notoSerifDevanagari.variable}`}>
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${plusJakarta.variable} ${notoSerifDevanagari.variable} ${athiti.variable} ${bakbakOne.variable}`}
+    >
       <body className="min-h-screen bg-[#F5E6C4] font-sans text-[#231815] antialiased">
         {children}
       </body>

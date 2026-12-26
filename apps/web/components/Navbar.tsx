@@ -53,12 +53,16 @@ export function Navbar() {
           />
         </svg>
 
-        <ul className="relative z-10 flex flex-wrap items-center justify-center gap-4 px-8 py-2 text-sm font-medium tracking-wide text-[#FFF5E0] sm:gap-9 sm:px-12 sm:py-2.5 sm:text-base">
+        <ul className="relative z-10 flex flex-wrap items-center justify-center gap-2.5 px-6 py-2 text-[11px] font-medium tracking-wide text-[#FFF5E0] min-[420px]:gap-3.5 min-[420px]:text-xs sm:gap-9 sm:px-12 sm:py-2.5 sm:text-base">
           {navItems.map((item) => (
             <li key={item.href}>
               <a
                 href={item.href}
-                className="transition-colors duration-200 hover:text-[#F5D374] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F5D374]"
+                className="hover:text-[#F5D374] focus-visible:text-[#F5D374] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F5D374]"
+                style={{
+                  transition:
+                    "color 180ms ease, background-color 180ms ease, border-color 180ms ease, transform 180ms ease",
+                }}
               >
                 {item.label}
               </a>
